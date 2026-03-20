@@ -1,0 +1,254 @@
+{
+  "info": {
+    "name": "Social Quest Example API",
+    "description": "API test collection for nestjs-social-quest example project",
+    "version": "1.0.0"
+  },
+  "variable": {
+    "baseUrl": "http://localhost:3000"
+  },
+  "requests": {
+    "auth": {
+      "twitter_get_url": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/twitter/url",
+        "description": "Generate Twitter OAuth 2.0 PKCE URL"
+      },
+      "twitter_callback": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/twitter/callback?code=AUTH_CODE_HERE&state=STATE_HERE",
+        "description": "Handle Twitter OAuth callback"
+      },
+      "discord_get_url": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/discord/url",
+        "description": "Generate Discord OAuth URL"
+      },
+      "discord_callback": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/discord/callback?code=AUTH_CODE_HERE",
+        "description": "Handle Discord OAuth callback"
+      },
+      "telegram_callback": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/telegram/callback",
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "id": 123456789,
+          "first_name": "John",
+          "username": "johndoe",
+          "auth_date": 1678901234,
+          "hash": "computed_hmac_sha256_hash"
+        },
+        "description": "Validate Telegram Login Widget data"
+      }
+    },
+    "quests_crud": {
+      "create_x_follow": {
+        "method": "POST",
+        "url": "{{baseUrl}}/quests",
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "id": "quest-follow-01",
+          "name": "Follow @brand on X",
+          "type": "x_follow",
+          "metadata": { "targetUsername": "brand" },
+          "url": "https://twitter.com/brand",
+          "point": 10
+        }
+      },
+      "create_x_like": {
+        "method": "POST",
+        "url": "{{baseUrl}}/quests",
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "id": "quest-like-01",
+          "name": "Like announcement tweet",
+          "type": "x_like",
+          "metadata": { "tweetId": "1234567890123456789" },
+          "url": "https://twitter.com/brand/status/1234567890123456789",
+          "point": 5
+        }
+      },
+      "create_x_repost": {
+        "method": "POST",
+        "url": "{{baseUrl}}/quests",
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "id": "quest-repost-01",
+          "name": "Repost launch tweet",
+          "type": "x_repost",
+          "metadata": { "tweetId": "1234567890123456789" },
+          "url": "https://twitter.com/brand/status/1234567890123456789",
+          "point": 15
+        }
+      },
+      "create_x_quote": {
+        "method": "POST",
+        "url": "{{baseUrl}}/quests",
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "id": "quest-quote-01",
+          "name": "Quote tweet with your thoughts",
+          "type": "x_quote",
+          "metadata": { "tweetId": "1234567890123456789" },
+          "point": 20
+        }
+      },
+      "create_discord_guild": {
+        "method": "POST",
+        "url": "{{baseUrl}}/quests",
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "id": "quest-discord-01",
+          "name": "Join our Discord server",
+          "type": "discord_guild",
+          "metadata": { "guildId": "123456789012345678" },
+          "url": "https://discord.gg/invite-code",
+          "point": 10
+        }
+      },
+      "create_discord_role": {
+        "method": "POST",
+        "url": "{{baseUrl}}/quests",
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "id": "quest-discord-role-01",
+          "name": "Get Verified role on Discord",
+          "type": "discord_role",
+          "metadata": { "guildId": "123456789012345678", "roleId": "987654321098765432" },
+          "point": 25
+        }
+      },
+      "create_telegram_member": {
+        "method": "POST",
+        "url": "{{baseUrl}}/quests",
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "id": "quest-telegram-01",
+          "name": "Join our Telegram channel",
+          "type": "telegram_member",
+          "metadata": { "chatId": "@our_channel" },
+          "url": "https://t.me/our_channel",
+          "point": 10
+        }
+      },
+      "list_all": {
+        "method": "GET",
+        "url": "{{baseUrl}}/quests",
+        "description": "List all quests"
+      },
+      "list_by_type": {
+        "method": "GET",
+        "url": "{{baseUrl}}/quests?type=x_follow",
+        "description": "List quests filtered by type"
+      },
+      "get_by_id": {
+        "method": "GET",
+        "url": "{{baseUrl}}/quests/quest-follow-01",
+        "description": "Get quest by ID"
+      },
+      "update": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/quests/quest-follow-01",
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "name": "Follow @brand on X (Updated)",
+          "point": 15
+        }
+      },
+      "delete": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/quests/quest-follow-01",
+        "description": "Delete a quest"
+      }
+    },
+    "submit_quest": {
+      "submit_real_verification": {
+        "method": "POST",
+        "url": "{{baseUrl}}/quests/submit",
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "questId": "quest-follow-01",
+          "userId": "user-wallet-address-here",
+          "socialId": "twitter-user-id-here"
+        },
+        "description": "Submit quest with real API verification"
+      },
+      "submit_mock_verification": {
+        "method": "POST",
+        "url": "{{baseUrl}}/quests/submit",
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "questId": "quest-follow-01",
+          "userId": "user-wallet-address-here",
+          "socialId": "twitter-user-id-here",
+          "mockVerify": true
+        },
+        "description": "Submit quest with mock verification (skip API call)"
+      },
+      "submit_x_like_with_token": {
+        "method": "POST",
+        "url": "{{baseUrl}}/quests/submit",
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "questId": "quest-like-01",
+          "userId": "user-wallet-address-here",
+          "socialId": "twitter-user-id-here",
+          "accessToken": "user-twitter-oauth-access-token"
+        },
+        "description": "Submit x_like quest (requires OAuth access token for Twitter v2)"
+      }
+    },
+    "direct_verify": {
+      "verify_follow": {
+        "method": "POST",
+        "url": "{{baseUrl}}/quests/verify/follow",
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "userId": "twitter-user-id",
+          "targetUsername": "brand"
+        },
+        "description": "Direct follow check via twitterapi.io"
+      },
+      "verify_repost": {
+        "method": "POST",
+        "url": "{{baseUrl}}/quests/verify/repost",
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "userId": "twitter-user-id",
+          "tweetId": "1234567890123456789"
+        }
+      },
+      "verify_like": {
+        "method": "POST",
+        "url": "{{baseUrl}}/quests/verify/like",
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "userId": "twitter-user-id",
+          "tweetId": "1234567890123456789",
+          "accessToken": "user-twitter-oauth-access-token"
+        },
+        "description": "Direct like check via Twitter API v2"
+      },
+      "verify_discord_member": {
+        "method": "POST",
+        "url": "{{baseUrl}}/quests/verify/discord-member",
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "userId": "discord-user-id",
+          "guildId": "123456789012345678"
+        }
+      },
+      "verify_telegram_member": {
+        "method": "POST",
+        "url": "{{baseUrl}}/quests/verify/telegram-member",
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "userId": 123456789,
+          "chatId": "@our_channel"
+        }
+      }
+    }
+  }
+}

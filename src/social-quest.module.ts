@@ -19,25 +19,51 @@ export class SocialQuestModule {
       useValue: options,
     };
 
+    const providers: Provider[] = [
+      optionsProvider,
+      XAuthService,
+      DiscordAuthService,
+      TelegramAuthService,
+      XQuestService,
+      DiscordQuestService,
+      TelegramQuestService,
+    ];
+
+    const exports: any[] = [
+      XAuthService,
+      DiscordAuthService,
+      TelegramAuthService,
+      XQuestService,
+      DiscordQuestService,
+      TelegramQuestService,
+    ];
+
+    const imports: any[] = [];
+
+    // Conditionally register DB entities and QuestCrudService
+    if (options.database?.enabled) {
+      try {
+        const { TypeOrmModule } = require('@nestjs/typeorm');
+        const { Quest } = require('./entities/quest.entity');
+        const { UserQuest } = require('./entities/user-quest.entity');
+        const { QuestCrudService } = require('./services/quest/quest-crud.service');
+
+        imports.push(TypeOrmModule.forFeature([Quest, UserQuest]));
+        providers.push(QuestCrudService);
+        exports.push(QuestCrudService);
+      } catch {
+        throw new Error(
+          'Database is enabled but @nestjs/typeorm or typeorm is not installed. ' +
+          'Please install them: npm install @nestjs/typeorm typeorm',
+        );
+      }
+    }
+
     return {
       module: SocialQuestModule,
-      providers: [
-        optionsProvider,
-        XAuthService,
-        DiscordAuthService,
-        TelegramAuthService,
-        XQuestService,
-        DiscordQuestService,
-        TelegramQuestService,
-      ],
-      exports: [
-        XAuthService,
-        DiscordAuthService,
-        TelegramAuthService,
-        XQuestService,
-        DiscordQuestService,
-        TelegramQuestService,
-      ],
+      imports,
+      providers,
+      exports,
     };
   }
 

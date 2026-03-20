@@ -90,22 +90,37 @@ describe('XQuestService', () => {
   });
 
   describe('verifyLike', () => {
-    it('should return true when user is in likers list', async () => {
-      (mockedAxios.request as jest.Mock).mockResolvedValueOnce({
-        data: { users: [{ id: 'user-1' }] },
+    it('should return true when user is in likers list (Twitter v2)', async () => {
+      mockedAxios.get.mockResolvedValueOnce({
+        data: { data: [{ id: 'user-1' }] },
       });
 
-      const result = await service.verifyLike('user-1', 'tweet-123');
+      const result = await service.verifyLike('user-1', 'tweet-123', 'access-token');
       expect(result).toBe(true);
+
+      expect(mockedAxios.get).toHaveBeenCalledWith(
+        'https://api.twitter.com/2/tweets/tweet-123/liking_users',
+        expect.objectContaining({
+          headers: { Authorization: 'Bearer access-token' },
+        }),
+      );
     });
 
     it('should return false when user is not in likers list', async () => {
-      (mockedAxios.request as jest.Mock).mockResolvedValueOnce({
-        data: { users: [] },
+      mockedAxios.get.mockResolvedValueOnce({
+        data: { data: [] },
       });
 
-      const result = await service.verifyLike('user-1', 'tweet-123');
+      const result = await service.verifyLike('user-1', 'tweet-123', 'access-token');
       expect(result).toBe(false);
+    });
+
+    it('should throw RateLimitException on 429 from Twitter v2', async () => {
+      const error: any = new Error('Rate limited');
+      error.response = { status: 429 };
+      mockedAxios.get.mockRejectedValueOnce(error);
+
+      await expect(service.verifyLike('u', 't', 'tok')).rejects.toThrow(RateLimitException);
     });
   });
 

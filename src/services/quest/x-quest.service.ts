@@ -104,21 +104,33 @@ export class XQuestService {
 
   /**
    * Verifies if a user liked a specific tweet ID.
+   * Uses the official Twitter API v2 endpoint (not twitterapi.io).
+   * Requires the user's OAuth access token.
    */
-  async verifyLike(userId: string, tweetId: string): Promise<boolean> {
-    const endpoint = this.options.twitterapiIo.endpoints?.verifyLike || '/tweet/likes';
-    
-    const data = await this.request(endpoint, { tweet_id: tweetId, tweetId: tweetId });
-    
-    const users = data?.users || data?.data || data || [];
-    if (Array.isArray(users)) {
-      return users.some((user: any) => (user.id === userId || user.id_str === userId));
-    }
+  async verifyLike(userId: string, tweetId: string, accessToken: string): Promise<boolean> {
+    try {
+      const response = await axios.get(
+        `https://api.twitter.com/2/tweets/${tweetId}/liking_users`,
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        },
+      );
 
-    if (typeof data?.hasLiked === 'boolean') {
-      return data.hasLiked;
-    }
+      const users = response.data?.data || [];
+      if (Array.isArray(users)) {
+        return users.some((user: any) => user.id === userId);
+      }
 
-    return false;
+      return false;
+    } catch (error: any) {
+      if (error.response?.status === 429) {
+        throw new RateLimitException('Twitter API v2 rate limit exceeded');
+      }
+      throw new SocialQuestException(
+        `X Like Verification Failed: ${error.response?.data?.detail || error.response?.data?.title || error.message}`,
+      );
+    }
   }
 }

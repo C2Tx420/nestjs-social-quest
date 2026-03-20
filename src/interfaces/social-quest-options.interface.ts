@@ -11,7 +11,6 @@ export interface TwitterApiIoOptions {
     verifyFollow?: string; // default: "/user/following"
     verifyRepost?: string; // default: "/tweet/retweeters"
     verifyQuote?: string; // default: "/tweet/quotes"
-    verifyLike?: string; // default: "/tweet/likes"
   }
 }
 
@@ -26,9 +25,14 @@ export interface TelegramOptions {
   botToken: string;
 }
 
+export interface DatabaseOptions {
+  enabled: boolean;
+}
+
 export interface SocialQuestModuleOptions {
   twitter: TwitterOptions;
   twitterapiIo: TwitterApiIoOptions;
   discord: DiscordOptions;
   telegram?: TelegramOptions;
+  database?: DatabaseOptions;
 }
