@@ -1,9 +1,42 @@
 {
-  "name": "nestjs-social-quest",
+  "name": "@c2tx420/nestjs-social-quest",
   "version": "1.0.0",
   "description": "NestJS library for social media quests (X, Discord, Telegram) via official API auth and twitterapi.io verification",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "keywords": [
+    "nestjs",
+    "social quest",
+    "twitter",
+    "discord",
+    "telegram",
+    "web3",
+    "marketing",
+    "oauth",
+    "quest verification"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/c2tx420/nestjs-social-quest"
+  },
+  "bugs": {
+    "url": "https://github.com/c2tx420/nestjs-social-quest/issues"
+  },
+  "homepage": "https://github.com/c2tx420/nestjs-social-quest#readme",
   "bin": {
     "social-quest": "dist/cli/migrate.js"
   },

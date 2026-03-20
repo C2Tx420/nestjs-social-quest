@@ -21,6 +21,9 @@ Thumbs.db
 .env
 .env.*
 
+# npm auth — do not commit token
+.npmrc
+
 # Logs
 *.log
 npm-debug.log*
